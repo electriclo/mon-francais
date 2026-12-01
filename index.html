@@ -653,7 +653,13 @@ function renderDailyQuiz(){
 }
 
 function topicData(t){if(t[2]==='day7')return t[3].map(i=>day7[i]);if(t[2]==='day6')return t[3].map(i=>day6[i]);if(t[2]==='day5')return t[3].map(i=>day5[i]);if(t[2]==='day4')return t[3].map(i=>day4[i]);if(t[2]==='day4rules')return t[3].map(i=>day4rules[i]);let rows=t[1].map(i=>lessons.p26[i]);if(t[2]==='languages')rows.push(['语言词汇',lessons.p26[6][1].map(([f,z])=>[f.replace(/^Je parle /,'').replace(/\.$/,''),z.replace(/^我说/,'').replace(/。$/,'')])]);if(t[2]==='countries')rows.push(['国家名称',[['Syrie','叙利亚'],['Biélorussie','白俄罗斯'],['Chine','中国'],['Ukraine','乌克兰'],['Pakistan','巴基斯坦'],['Brésil','巴西'],['Mexique','墨西哥'],['États-Unis','美国'],['Salvador','萨尔瓦多'],['Somalie','索马里'],['Chili','智利']]]);if(t[2]==='allrules')rows.push(...lessons.rules);else if(/^r\d$/.test(t[2]||''))rows.push(lessons.rules[Number(t[2][1])]);rows.push(...(t[3]||[]).map(i=>day3[i]),...(t[4]||[]).map(i=>day3rules[i]));return rows}
-function navigate(b,i=-1){activeBlock=b;activeTopic=i;questions=false;$('focus').textContent='只看问句';render();window.scrollTo(0,0)}
+const pageHistory=[];
+function navigate(b,i=-1){if(activeBlock!==b||activeTopic!==i)pageHistory.push({b:activeBlock,i:activeTopic});activeBlock=b;activeTopic=i;questions=false;$('focus').textContent='只看问句';render();window.scrollTo(0,0)}
+function goBackPage(){if(!activeBlock)return;const previous=pageHistory.pop()||{b:'',i:-1};activeBlock=previous.b;activeTopic=previous.i;questions=false;$('focus').textContent='只看问句';if(window.speechSynthesis)speechSynthesis.cancel();render();window.scrollTo(0,0)}
+let swipeStart=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1){swipeStart=null;return}const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY,time:Date.now(),target:e.target}}, {passive:true});
+document.addEventListener('touchend',e=>{if(!swipeStart||!activeBlock||e.changedTouches.length!==1)return;const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;const startedOnControl=swipeStart.target.closest('input,textarea,select,[contenteditable="true"]');if(!startedOnControl&&dx>95&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-swipeStart.time<1100)goBackPage();swipeStart=null},{passive:true});
+
 function menuButton(parent,label,sub,action){let b=document.createElement('button');b.className='menuitem';let strong=document.createElement('strong');strong.textContent=label;b.append(strong);if(sub){let s=document.createElement('small');s.textContent=sub;b.append(s)}b.onclick=action;parent.append(b)}
 function navigationExam(){let m=$('menu');m.replaceChildren();$('root').replaceChildren();$('controls').hidden=false;$('focus').hidden=true;menuButton(m,'‹ 首页','',()=>navigate(''));let h=document.createElement('h2');h.textContent='📚 考点对照表 · Tableaux de révision';m.append(h)}
 
