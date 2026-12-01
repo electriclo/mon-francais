@@ -963,7 +963,18 @@ function dailyKnowledgeFirst(title,items,sourceDate){
  if(key&&knowledgeCards[key]){
   const c=knowledgeCards[key],p=document.createElement('p');p.className='intro';p.textContent=c.intro;a.append(p);
   const table=document.createElement('table');table.className='studyTable';const tbody=table.createTBody();
-  for(const cells of c.rows){const tr=tbody.insertRow();cells.forEach((cell,i)=>{const td=tr.insertCell();if(i===cells.length-1){const b=document.createElement('button');b.className='word';b.textContent=cell;b.style.fontSize='14px';b.onclick=()=>say(cell);td.append(b)}else{td.textContent=cell;td.style.fontSize='14px'}})}
+  for(const cells of c.rows){
+   const tr=tbody.insertRow();
+   if(key==='time'){
+    const [label,pattern,example]=cells;
+    const meaning=tr.insertCell();meaning.textContent=label;meaning.style.fontSize='14px';
+    const french=tr.insertCell();const sound=document.createElement('button');sound.className='word';sound.style.cssText='font-size:15px;text-align:left;white-space:normal';sound.textContent=pattern;sound.onclick=()=>say(pattern);french.append(sound);
+    const result=tr.insertCell();const match=example.match(/^(.*?)\s*=\s*(.*)$/);
+    if(match){const exampleButton=document.createElement('button');exampleButton.className='word';exampleButton.style.cssText='font-size:14px;text-align:left;white-space:normal';exampleButton.textContent=match[1];exampleButton.onclick=()=>say(match[1]);result.append(exampleButton);
+     const time=document.createElement('div');time.className='zh';time.style.cssText='font-size:14px;margin-top:4px';time.textContent=match[2];result.append(time)
+    }else{result.textContent=example}
+   }else{cells.forEach((cell,i)=>{const td=tr.insertCell();if(i===cells.length-1){const b=document.createElement('button');b.className='word';b.textContent=cell;b.style.fontSize='14px';b.onclick=()=>say(cell);td.append(b)}else{td.textContent=cell;td.style.fontSize='14px'}})}
+  }
   a.append(table);const tip=document.createElement('p');tip.className='intro';tip.textContent=c.tip;a.append(tip)
  }else{
   const p=document.createElement('p');p.className='intro';p.textContent=/课堂练习/.test(title)?'先看题目所属的规则，再展开核对答案。': '本组内容先看速览，需要时再展开逐条点读。';a.append(p);
