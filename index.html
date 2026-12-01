@@ -846,7 +846,25 @@ function textbookVerbTable(title,date){
  return true;
 }
 
+function compactPositionTable(title,items,date){
+ if(questions)return true;
+ const vocab=items.filter(x=>!/[.!?]$/.test(x[0])&&x[0].split(' ').length<=3);
+ const examples=items.filter(x=>!vocab.includes(x));
+ const a=document.createElement('article');a.className='compactList';
+ const h=document.createElement('h2');h.textContent=title+' · 速查表';a.append(h);
+ const p=document.createElement('p');p.className='intro';p.textContent='一眼对照位置关系；点击法语词可听发音并查看中文意思。';a.append(p);
+ const table=document.createElement('table');table.className='studyTable';table.style.width='100%';
+ const head=table.createTHead().insertRow();for(const x of ['法语 🔊','中文含义']){const th=document.createElement('th');th.textContent=x;head.append(th)}
+ const body=table.createTBody();
+ for(const [fr,zh] of vocab){const tr=body.insertRow();const td=tr.insertCell();const b=document.createElement('button');b.className='word';b.textContent=fr;b.style.fontSize='17px';b.onclick=()=>say(fr);td.append(b);const z=tr.insertCell();z.textContent=zh;z.className='zh';z.style.fontSize='15px'}
+ a.append(table);
+ if(examples.length){const detail=document.createElement('details');detail.style.marginTop='12px';const summary=document.createElement('summary');summary.textContent='展开例句 · '+examples.length+' 句（可点读）';summary.style.cursor='pointer';detail.append(summary);
+ for(const [fr,zh] of examples){const line=document.createElement('div');line.style.cssText='padding:10px 0;border-bottom:1px solid #8883';const b=document.createElement('button');b.className='word';b.textContent='🔊 '+fr;b.style.cssText='font-size:15px;text-align:left;white-space:normal';b.onclick=()=>say(fr);const z=document.createElement('div');z.textContent=zh;z.className='zh';line.append(b,z);detail.append(line)}a.append(detail)}
+ const source=document.createElement('small');source.className='source';source.textContent='来源：'+date;a.append(source);$('root').append(a);return true;
+}
+
 function specialTable(title,items,date){
+ if(/^位置介词/.test(title))return compactPositionTable(title,items,date);
  if(/^(Être|Avoir)( · 现在时)?$/.test(title))return textbookVerbTable(title,date);
  if(/^(定冠词|定冠词与省音|相对时间|课堂术语)$/.test(title)){compactTable(title,items.map(x=>x.slice(0,2)),date,['法语','中文']);return true}
 
