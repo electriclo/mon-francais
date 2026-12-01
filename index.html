@@ -17,6 +17,15 @@
 .positionScene.cote .positionDot{left:77px}
 .positionLegend{font-size:12px;color:#718a7a;text-align:center;margin:0 0 8px}
 @media(min-width:620px){.positionVisualGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style><style>
+.lessonVocabGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.lessonVocabTile{appearance:none;display:flex;align-items:flex-start;gap:8px;text-align:left;min-width:0;padding:11px 9px;border-radius:12px;border:1px solid #8b9d9255;background:#8b9d9210;color:inherit;cursor:pointer}
+.lessonVocabTile:active{transform:scale(.985)}
+.lessonVocabEmoji{font-size:23px;line-height:1.2;flex:0 0 25px}
+.lessonVocabText{min-width:0;display:flex;flex-direction:column;gap:4px}
+.lessonVocabFrench{font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.lessonVocabChinese{font-size:13px;line-height:1.3;opacity:.78}
+@media(min-width:720px){.lessonVocabGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body><header><small>我的法语课堂 · 2026 · 11月18日开学</small><h1>Mon français</h1><p><small>按主题学习 · 按日期追溯课堂笔记</small></p><p>点击单词发音，点击整句听完整表达。</p></header><main><div id="menu"></div><nav id="controls" hidden><select id="speed" aria-label="语速"><option value="1">正常 1×</option><option value=".8">稍慢 0.8×</option><option value=".6">慢速 0.6×</option><option value=".4">超慢速 0.4×</option><option value=".3">精听 0.3×</option></select><button id="hide">隐藏中文</button><button id="test">测试声音</button><button id="stop">停止</button><button id="notes">隐藏语法</button><button id="focus">只看问句</button><div id="status" role="status"></div></nav><div id="root"></div><p><small>发音使用设备语音合成，优先加拿大法语；若设备没有该语音则使用其他法语语音。单词孤立发音与整句连读可能不同。</small></p></main><script>
 const lessons={p26:[["正式问法 · Vous",[
 ["Bonjour, comment ça va ?","你好，最近怎么样？",1],["Ça va bien, merci.","我很好，谢谢。"],["Quel est votre nom ?","您叫什么名字？",1],["Je m’appelle Maria Gomez et vous ?","我叫 Maria Gomez，您呢？",1],["Moi, je m’appelle Kuy Fing.","我叫 Kuy Fing。"],["De quel pays vous venez ?","您来自哪个国家？",1],["Je viens du Salvador et vous ?","我来自萨尔瓦多，您呢？",1],["Moi, je viens de Chine.","我来自中国。"]]],["非正式问法 · Tu",[
@@ -922,8 +931,32 @@ if(trMode===4){let due=training.map((x,i)=>({x,i})).filter(({x})=>!trRecords[x.q
 el('p','不计分、不限时；可以随时切换训练。',card)}
 
 
+
+const classroomEmoji={
+'horloge':'🕒','calendrier':'📅','poubelle':'🗑️','recyclage':'♻️','tableau':'⬛','bureau':'🖥️','chaise':'🪑','lampe':'💡','affiche':'🖼️','plante':'🪴','porte':'🚪','fenêtre':'🪟','ordinateur':'💻','imprimante':'🖨️','souris':'🖱️','parapluie':'☂️','clés':'🔑','livres':'📚','manteau':'🧥','veste':'🧥','souliers':'👟','sac à dos':'🎒','sac':'👜','crayon':'✏️','stylo':'🖊️','gomme':'🧽','cahier':'📓','feuille':'📄','règle':'📏','bouteille':'🍼','tasse':'☕','verre':'🥛','téléphone':'📱','écran':'🖥️','clavier':'⌨️','table':'🪑','dictionnaire':'📖','livre':'📕','cartable':'🎒'
+};
+function classroomIcon(fr){
+ const lower=fr.toLowerCase();for(const [key,emoji] of Object.entries(classroomEmoji))if(lower.includes(key))return emoji;return '◻️'
+}
+function compactClassroomVocabulary(title,items,sourceDate){
+ if(questions)return true;
+ const art=document.createElement('article');art.className='compactList';
+ const h=document.createElement('h2');h.textContent=title;art.append(h);
+ const hint=document.createElement('p');hint.className='intro';hint.textContent='一行两个词 · 点击整张卡片听发音';art.append(hint);
+ const grid=document.createElement('div');grid.className='lessonVocabGrid';
+ for(const [fr,zh] of items){
+  const tile=document.createElement('button');tile.type='button';tile.className='lessonVocabTile';tile.setAttribute('aria-label','播放 '+fr+'，'+zh);tile.onclick=()=>say(fr);
+  const icon=document.createElement('span');icon.className='lessonVocabEmoji';icon.textContent=classroomIcon(fr);icon.setAttribute('aria-hidden','true');
+  const txt=document.createElement('span');txt.className='lessonVocabText';
+  const f=document.createElement('span');f.className='lessonVocabFrench';f.textContent=fr;
+  const z=document.createElement('span');z.className='lessonVocabChinese';z.textContent=zh;
+  txt.append(f,z);tile.append(icon,txt);grid.append(tile)
+ }
+ art.append(grid,sourceDisclosure(sourceDate));$('root').append(art);return true;
+}
 function dailyKnowledgeFirst(title,items,sourceDate){
  if(activeBlock!=='today'||questions||/^位置介词/.test(title))return false;
+ if(/^教室物品/.test(title))return compactClassroomVocabulary(title,items,sourceDate);
  const a=document.createElement('article');a.className='compactList';
  const h=document.createElement('h2');h.textContent=title;a.append(h);
  const key=/时间|heure|刻钟/.test(title)?'time':/-ER|变位|词尾/.test(title)?'er':null;
@@ -943,6 +976,6 @@ function dailyKnowledgeFirst(title,items,sourceDate){
  }
  a.append(sourceDisclosure(sourceDate));$('root').append(a);return true;
 }
-function render(){if(activeBlock==='guided'){renderGuided();return}if(activeBlock==='dailyquiz'){renderDailyQuiz();return}if(activeBlock==='verbpractice'){renderVerbPractice();return}if(activeBlock==='blind'){renderBlindDemo();return}if(activeBlock==='exam'){navigationExam();miniExamTables();return}if(activeBlock==='training'){renderTraining();return}if(activeBlock==='listen'){renderListening();return}const sections=navigation();let isRules=activeBlock==='grammar'||activeBlock==='sound';const seen=new Set();for(const [title,originalItems,sourceDate] of sections){let items=originalItems;if(specialTable(title,items,sourceDate))continue;if(dailyKnowledgeFirst(title,items,sourceDate))continue;let series=splitSeries(title,items);if(series&&series[1].length){compactList(series[0],series[1],sourceDate);const selected=new Set(series[1]);items=items.filter(x=>!selected.has(x));if(!items.length)continue}let h=document.createElement('h2');h.textContent=title;$('root').append(h);let intro=document.createElement('p');intro.className='intro';intro.textContent=title.includes('Vous')?'Vous（您）：初次见面、陌生成年人或较正式场合；votre = 您的。':title.includes('Tu')?'Tu（你）：朋友、家人或熟悉的人；toi = 你，ton = 你的。':title.includes('语法规则')?'以下为课堂已学规则及适用范围。':'';$('root').append(intro);for(const [fr,zh,q] of items){if(questions&&!q&&!isRules)continue;const identity=fr.replace(/[.!?]$/,'').trim().toLowerCase();if(seen.has(identity)&&activeBlock!=='journal'&&activeBlock!=='today')continue;seen.add(identity);let a=document.createElement('article');if(q)a.className='q';let line=document.createElement('div');line.className='line';let words=document.createElement('div');words.className='words';let def=document.createElement('div');def.className='definition';def.hidden=true;def.setAttribute('aria-live','polite');for(const token of fr.split(' ')){let b=document.createElement('button');b.className='word';b.textContent=token;const key=token.toLowerCase().replace(/[^\p{L}’'\-]/gu,'');if(!key){words.append(document.createTextNode(token));continue}b.onclick=()=>{say(token);document.querySelectorAll('.definition').forEach(x=>x.hidden=true);document.querySelectorAll('.word.selected').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');showInlineMeaning(def,token,fr)};words.append(b,document.createTextNode(' '))}let b=document.createElement('button');b.className='play';b.textContent='🔊 整句';b.onclick=()=>say(fr);let z=document.createElement('div');z.className='zh';z.textContent=zh;line.append(words,b);a.append(line,z,def);if(notes[fr]){let n=document.createElement('div');n.className='note';n.textContent='重点 · '+notes[fr];a.append(n)}$('root').append(a)}$('root').append(sourceDisclosure(sourceDate||'课堂笔记（见对应日期）'))}}
+function render(){if(activeBlock==='guided'){renderGuided();return}if(activeBlock==='dailyquiz'){renderDailyQuiz();return}if(activeBlock==='verbpractice'){renderVerbPractice();return}if(activeBlock==='blind'){renderBlindDemo();return}if(activeBlock==='exam'){navigationExam();miniExamTables();return}if(activeBlock==='training'){renderTraining();return}if(activeBlock==='listen'){renderListening();return}const sections=navigation();let isRules=activeBlock==='grammar'||activeBlock==='sound';const seen=new Set();for(const [title,originalItems,sourceDate] of sections){let items=originalItems;if(specialTable(title,items,sourceDate))continue;if(/^教室物品/.test(title)&&!questions){compactClassroomVocabulary(title,items,sourceDate);continue}if(dailyKnowledgeFirst(title,items,sourceDate))continue;let series=splitSeries(title,items);if(series&&series[1].length){compactList(series[0],series[1],sourceDate);const selected=new Set(series[1]);items=items.filter(x=>!selected.has(x));if(!items.length)continue}let h=document.createElement('h2');h.textContent=title;$('root').append(h);let intro=document.createElement('p');intro.className='intro';intro.textContent=title.includes('Vous')?'Vous（您）：初次见面、陌生成年人或较正式场合；votre = 您的。':title.includes('Tu')?'Tu（你）：朋友、家人或熟悉的人；toi = 你，ton = 你的。':title.includes('语法规则')?'以下为课堂已学规则及适用范围。':'';$('root').append(intro);for(const [fr,zh,q] of items){if(questions&&!q&&!isRules)continue;const identity=fr.replace(/[.!?]$/,'').trim().toLowerCase();if(seen.has(identity)&&activeBlock!=='journal'&&activeBlock!=='today')continue;seen.add(identity);let a=document.createElement('article');if(q)a.className='q';let line=document.createElement('div');line.className='line';let words=document.createElement('div');words.className='words';let def=document.createElement('div');def.className='definition';def.hidden=true;def.setAttribute('aria-live','polite');for(const token of fr.split(' ')){let b=document.createElement('button');b.className='word';b.textContent=token;const key=token.toLowerCase().replace(/[^\p{L}’'\-]/gu,'');if(!key){words.append(document.createTextNode(token));continue}b.onclick=()=>{say(token);document.querySelectorAll('.definition').forEach(x=>x.hidden=true);document.querySelectorAll('.word.selected').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');showInlineMeaning(def,token,fr)};words.append(b,document.createTextNode(' '))}let b=document.createElement('button');b.className='play';b.textContent='🔊 整句';b.onclick=()=>say(fr);let z=document.createElement('div');z.className='zh';z.textContent=zh;line.append(words,b);a.append(line,z,def);if(notes[fr]){let n=document.createElement('div');n.className='note';n.textContent='重点 · '+notes[fr];a.append(n)}$('root').append(a)}$('root').append(sourceDisclosure(sourceDate||'课堂笔记（见对应日期）'))}}
 $('notes').onclick=()=>{$('notes').textContent=document.body.classList.toggle('noNotes')?'显示语法':'隐藏语法'};$('hide').onclick=()=>{$('hide').textContent=document.body.classList.toggle('hide')?'显示中文':'隐藏中文'};$('focus').onclick=()=>{questions=!questions;$('focus').textContent=questions?'显示全部':'只看问句';render()};$('test').onclick=()=>say('Bonjour, comment ça va ?');$('stop').onclick=()=>{current=null;if(window.speechSynthesis)speechSynthesis.cancel();$('status').textContent=''};render();
 </script></body></html>
