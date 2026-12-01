@@ -733,7 +733,7 @@ const $=id=>document.getElementById(id);let questions=false,current;function say
  const status=$('status');
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){status.textContent='当前浏览器不支持语音；请在 Safari 打开。';return}
  const engine=window.speechSynthesis;
- const target=String(t).trim();
+ const target=String(t).split(/\\s*[=＝]\s*/)[0].trim();
  if(!target)return;
  try{
    if(engine.speaking||engine.pending)engine.cancel();
@@ -973,7 +973,7 @@ function dailyKnowledgeFirst(title,items,sourceDate){
     if(match){const exampleButton=document.createElement('button');exampleButton.className='word';exampleButton.style.cssText='font-size:14px;text-align:left;white-space:normal';exampleButton.textContent=match[1];exampleButton.onclick=()=>say(match[1]);result.append(exampleButton);
      const time=document.createElement('div');time.className='zh';time.style.cssText='font-size:14px;margin-top:4px';time.textContent=match[2];result.append(time)
     }else{result.textContent=example}
-   }else{cells.forEach((cell,i)=>{const td=tr.insertCell();if(i===cells.length-1){const b=document.createElement('button');b.className='word';b.textContent=cell;b.style.fontSize='14px';b.onclick=()=>say(cell);td.append(b)}else{td.textContent=cell;td.style.fontSize='14px'}})}
+   }else{cells.forEach((cell,i)=>{const td=tr.insertCell();if(i===cells.length-1){const parts=String(cell).split(/\s*[=＝]\s*/);const b=document.createElement('button');b.className='word';b.textContent=parts[0];b.style.fontSize='14px';b.onclick=()=>say(parts[0]);td.append(b);if(parts.length>1){const answer=document.createElement('div');answer.className='zh';answer.textContent=parts.slice(1).join(' = ');td.append(answer)}}else{td.textContent=cell;td.style.fontSize='14px'}})}
   }
   a.append(table);const tip=document.createElement('p');tip.className='intro';tip.textContent=c.tip;a.append(tip)
  }else{
