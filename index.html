@@ -26,6 +26,24 @@
 .lessonVocabFrench{font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
 .lessonVocabChinese{font-size:13px;line-height:1.3;opacity:.78}
 @media(min-width:720px){.lessonVocabGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style>
+.decLessonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.decLessonCard{border:1px solid #8a9e9460;border-radius:12px;padding:10px;background:#91a99a12;min-width:0}
+.decLessonCard .word{font-size:17px;font-weight:650;overflow-wrap:anywhere}
+.decLessonCard small{display:block;opacity:.8;margin-top:4px;font-size:12px}
+.decFocus{border-left:3px solid #d89a63;padding:8px 10px;margin:10px 0;background:#d89a6314;border-radius:5px}
+.decFamilyDiagram{display:grid;gap:7px;margin:12px 0}
+.decFamilyLevel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.decFamilyLevel.single{grid-template-columns:1fr}
+.decFamilyNode{border:1px solid #8a9e9470;border-radius:12px;padding:10px 8px;text-align:center;background:#8a9e9410}
+.decFamilyNode.me{border:2px solid #d89a63;background:#d89a6320}
+.decFamilyNode .word{font-size:15px}
+.decFamilyNode small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.decFamilyArrow{text-align:center;opacity:.7;font-size:13px}
+.decMiniTable{width:100%;border-collapse:collapse;margin:10px 0}
+.decMiniTable td,.decMiniTable th{padding:9px 5px;border-bottom:1px solid #8a9e9440;text-align:left;font-size:14px;vertical-align:top}
+.decMiniTable .word{font-size:15px}
+.decQuizButton{font-size:15px;margin:4px 5px 4px 0;padding:9px 12px}
 </style></head><body><header><small>我的法语课堂 · 2026 · 11月18日开学</small><h1>Mon français</h1><p><small>按主题学习 · 按日期追溯课堂笔记</small></p><p>点击单词发音，点击整句听完整表达。</p></header><main><div id="menu"></div><nav id="controls" hidden><select id="speed" aria-label="语速"><option value="1">正常 1×</option><option value=".8">稍慢 0.8×</option><option value=".6">慢速 0.6×</option><option value=".4">超慢速 0.4×</option><option value=".3">精听 0.3×</option></select><button id="hide">隐藏中文</button><button id="test">测试声音</button><button id="stop">停止</button><button id="notes">隐藏语法</button><button id="focus">只看问句</button><div id="status" role="status"></div></nav><div id="root"></div><p><small>发音使用设备语音合成，优先加拿大法语；若设备没有该语音则使用其他法语语音。单词孤立发音与整句连读可能不同。</small></p></main><script>
 const lessons={p26:[["正式问法 · Vous",[
 ["Bonjour, comment ça va ?","你好，最近怎么样？",1],["Ça va bien, merci.","我很好，谢谢。"],["Quel est votre nom ?","您叫什么名字？",1],["Je m’appelle Maria Gomez et vous ?","我叫 Maria Gomez，您呢？",1],["Moi, je m’appelle Kuy Fing.","我叫 Kuy Fing。"],["De quel pays vous venez ?","您来自哪个国家？",1],["Je viens du Salvador et vous ?","我来自萨尔瓦多，您呢？",1],["Moi, je viens de Chine.","我来自中国。"]]],["非正式问法 · Tu",[
@@ -960,8 +978,53 @@ function compactClassroomVocabulary(title,items,sourceDate){
  }
  art.append(grid,sourceDisclosure(sourceDate));$('root').append(art);return true;
 }
+
+const decPronunciationFocus=[
+ {a:'tu',b:'tout',rule:'U / OU',hint:'U：嘴唇圆，舌位靠前；OU：舌位靠后。中文和英语母语者都容易把两者读成同一个音。'},
+ {a:'rue',b:'roue',rule:'U / OU',hint:'同一组音，用另两个短词辨别。'},
+ {a:'été',b:'mère',rule:'É / È',hint:'É 开口较小；È 开口较大。'},
+ {a:'poison',b:'poisson',rule:'S / SS',hint:'poison＝毒药，poisson＝鱼；单 s 在两个元音之间通常发 /z/，ss 发 /s/。'},
+ {a:'rose',b:'dessert',rule:'S / SS',hint:'rose 中的 s 发 /z/；dessert 的 ss 发 /s/。'},
+ {a:'vent',b:'bon',rule:'EN / ON',hint:'两个不同的鼻化元音；不要在词尾再加 n 的辅音。'},
+ {a:'pain',b:'plein',rule:'AIN / EIN',hint:'这两个词的鼻化元音接近；重点练习整词听辨。'},
+ {a:'fille',b:'ville',rule:'-ILL 例外',hint:'fille 的 -ille 和 ville 的 -ille 不同；讲义特别列出了 ville、village、mille 作为例外。'},
+ {a:'ils parlent',b:'vous parlez',rule:'词尾发音',hint:'parlent 的 -ent 不发音；parlez 的 -ez 发音。'}
+];
+function decWord(word){const b=document.createElement('button');b.type='button';b.className='word';b.textContent=word;b.onclick=()=>say(word);return b}
+function decSection(title,source){const a=document.createElement('article');a.className='compactList';const h=document.createElement('h2');h.textContent=title;a.append(h);return a}
+function decDetail(label){const d=document.createElement('details');d.style.marginTop='12px';const t=document.createElement('summary');t.textContent=label;t.style.cursor='pointer';d.append(t);return d}
+function renderDecPronunciation(items,source){
+ const a=decSection('发音 · 先练容易混淆的声音',source);
+ const intro=document.createElement('p');intro.className='intro';intro.textContent='先点左、右两个词分别听，再尝试不看文字辨认。橙色提示是练习重点。';a.append(intro);
+ const grid=document.createElement('div');grid.className='decLessonGrid';
+ for(const p of decPronunciationFocus){const c=document.createElement('div');c.className='decLessonCard';const label=document.createElement('small');label.textContent='🎧 '+p.rule;label.style.marginBottom='8px';c.append(label,decWord(p.a),document.createTextNode('　/　'),decWord(p.b));const note=document.createElement('small');note.textContent=p.hint;c.append(note);grid.append(c)}a.append(grid);
+ const focus=document.createElement('div');focus.className='decFocus';focus.textContent='特别提醒：英语的字母读法不等于法语发音；中文拼音也不能直接代替法语 U、鼻化元音和 R。讲义中的 S/SS、-ENT、-ILL 例外优先练习。';a.append(focus);
+ const detail=decDetail('展开老师讲义的全部发音规则 · '+items.length+' 条');
+ for(const [fr,zh] of items){const line=document.createElement('div');line.style.cssText='padding:8px 0;border-bottom:1px solid #8a9e9433';const b=decWord(fr);b.style.fontSize='14px';const z=document.createElement('div');z.className='zh';z.textContent=zh;line.append(b,z);detail.append(line)}a.append(detail,sourceDisclosure(source));$('root').append(a);return true
+}
+function renderDecFamily(items,source){
+ const a=decSection('家庭关系 · 以「我」为中心记忆',source);
+ const intro=document.createElement('p');intro.className='intro';intro.textContent='先分辈分，再比较男性／女性称呼；点击每个法语词可单独听发音。';a.append(intro);
+ const levels=[
+ {label:'上一辈的上一辈',nodes:[['mon grand-père','祖父／外祖父'],['ma grand-mère','祖母／外祖母']]},
+ {label:'父母辈',nodes:[['mon père','爸爸'],['ma mère','妈妈']]},
+ {label:'同辈',nodes:[['mon frère','兄弟'],['ma sœur','姐妹']]},
+ {label:'以我为中心',nodes:[['moi','我']]},
+ {label:'下一辈',nodes:[['mon fils','儿子'],['ma fille','女儿']]},
+ {label:'再下一辈',nodes:[['mon petit-fils','孙子／外孙'],['ma petite-fille','孙女／外孙女']]}
+ ];
+ const diagram=document.createElement('div');diagram.className='decFamilyDiagram';
+ for(let i=0;i<levels.length;i++){const l=levels[i];const lab=document.createElement('div');lab.className='decFamilyArrow';lab.textContent=l.label;diagram.append(lab);const row=document.createElement('div');row.className='decFamilyLevel'+(l.nodes.length===1?' single':'');for(const [fr,zh] of l.nodes){const n=document.createElement('div');n.className='decFamilyNode'+(fr==='moi'?' me':'');n.append(decWord(fr));const sub=document.createElement('small');sub.textContent=zh;n.append(sub);row.append(n)}diagram.append(row);if(i<levels.length-1){const arrow=document.createElement('div');arrow.className='decFamilyArrow';arrow.textContent='↓';diagram.append(arrow)}}a.append(diagram);
+ const tip=document.createElement('div');tip.className='decFocus';tip.textContent='记忆捷径：mon + 阳性单数，ma + 阴性单数，mes + 复数。法语的性别是词的语法属性，不一定等于人的性别。';a.append(tip);
+ const table=document.createElement('table');table.className='decMiniTable';const head=table.insertRow();for(const t of ['关系','男性 ♂','女性 ♀']){const th=document.createElement('th');th.textContent=t;head.append(th)}
+ const pairs=[['父母','père','mère'],['兄弟姐妹','frère','sœur'],['孩子','fils','fille'],['叔伯舅／姑姨','oncle','tante'],['堂表亲','cousin','cousine'],['侄甥辈','neveu','nièce'],['姻亲／继亲','beau-frère','belle-sœur'],['孙辈','petit-fils','petite-fille']];
+ for(const [label,m,f] of pairs){const row=table.insertRow();row.insertCell().textContent=label;row.insertCell().append(decWord(m));row.insertCell().append(decWord(f))}a.append(table);
+ const detail=decDetail('展开教材亲属例句与其他称呼 · '+items.length+' 条');for(const [fr,zh] of items){const line=document.createElement('div');line.style.cssText='padding:8px 0;border-bottom:1px solid #8a9e9433';line.append(decWord(fr));const z=document.createElement('div');z.className='zh';z.textContent=zh;line.append(z);detail.append(line)}a.append(detail,sourceDisclosure(source));$('root').append(a);return true
+}
 function dailyKnowledgeFirst(title,items,sourceDate){
  if(activeBlock!=='today'||questions||/^位置介词/.test(title))return false;
+ if(/^发音 · 字母组合/.test(title))return renderDecPronunciation(items,sourceDate);
+ if(/^家庭关系 · 先看关系图/.test(title))return renderDecFamily(items,sourceDate);
  if(/^教室物品/.test(title))return compactClassroomVocabulary(title,items,sourceDate);
  const a=document.createElement('article');a.className='compactList';
  const h=document.createElement('h2');h.textContent=title;a.append(h);
