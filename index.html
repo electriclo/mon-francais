@@ -1113,6 +1113,7 @@ function renderMiniMock(){
  const m=$('menu'),root=$('root');m.replaceChildren();root.replaceChildren();$('controls').hidden=false;$('focus').hidden=true;
  menuButton(m,'‹ 首页','',()=>navigate(''));
  const h=document.createElement('h2');h.textContent='📝 Mini test · 开学以来综合模拟';m.append(h);
+ const chooser=document.createElement('select');chooser.setAttribute('aria-label','跳转题号');chooser.style.cssText='width:100%;padding:10px;margin:8px 0';for(let i=0;i<miniMock.length;i++){const option=document.createElement('option');option.value=String(i);option.textContent='第 '+(i+1)+' 题 · '+miniMock[i][0];chooser.append(option)}chooser.value=String(Math.min(mockAt,miniMock.length-1));chooser.onchange=()=>{mockAt=Number(chooser.value);mockReveal=false;renderMiniMock();window.scrollTo(0,0)};m.append(chooser);
  if(mockAt>=miniMock.length){const p=document.createElement('article');const title=document.createElement('h2');title.textContent='完成 '+miniMock.length+' 题 · 自评掌握 '+mockKnown+' 题';p.append(title);
  const msg=document.createElement('p');msg.textContent='建议回看：'+(mockDifficult.map(x=>miniMock[x][4]).filter((x,i,a)=>a.indexOf(x)===i).join('、')||'暂无标记的薄弱知识点');p.append(msg);
  const restart=document.createElement('button');restart.textContent='重新做整套模拟题';restart.onclick=()=>{mockAt=0;mockReveal=false;mockKnown=0;mockDifficult=[];mockResponses={};renderMiniMock()};p.append(restart);root.append(p);return}
