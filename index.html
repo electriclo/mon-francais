@@ -1094,6 +1094,21 @@ const miniMock=[
  ['星期区间','填空：Le restaurant est ouvert ___ mardi ___ samedi.','du / au','du ... au ... 表示从星期二到星期六。','du…au…']
 ];
 let mockAt=0,mockReveal=false,mockKnown=0,mockDifficult=[],mockResponses={};
+
+const miniKnowledgeCards={"数字 1–100":["数字重点",[["10–19","dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf"],["20 / 30 / 40 / 50 / 60","vingt / trente / quarante / cinquante / soixante"],["70","soixante-dix"],["74","soixante-quatorze"],["80","quatre-vingts"],["82","quatre-vingt-deux"],["90","quatre-vingt-dix"]],"整80有 s；后面再接个位数时 vingt 不加 s。"],"星期":["星期一到星期日",[["一","lundi"],["二","mardi"],["三","mercredi"],["四","jeudi"],["五","vendredi"],["六","samedi"],["日","dimanche"]],"一般不用大写。"],"月份":["月份",[["1–4","janvier / février / mars / avril"],["5–8","mai / juin / juillet / août"],["9–12","septembre / octobre / novembre / décembre"]],"月份一般不用大写。"],"四季":["四季",[["春","le printemps"],["夏","l’été"],["秋","l’automne"],["冬","l’hiver"]],"été、automne 的元音和 hiver 的哑音 h 前使用 l’。"],"être 动词":["Être · 现在时",[["je","suis"],["tu","es"],["il / elle / on","est"],["nous","sommes"],["vous","êtes"],["ils / elles","sont"]],"先找主语。"],"avoir 动词":["Avoir · 现在时",[["je","ai → j’ai"],["tu","as"],["il / elle / on","a"],["nous","avons"],["vous","avez"],["ils / elles","ont"]],"je ai → j’ai。"],"否定句":["否定句",[["肯定","Je suis mariée."],["否定","Je ne suis pas mariée."],["肯定","Tu parles français."],["否定","Tu ne parles pas français."]],"ne（元音前 n’）放在动词前，pas 放在动词后。"],"问句三种形式":["问句三种形式",[["语调","Tu parles français ?"],["Est-ce que","Est-ce que tu parles français ?"],["倒装","Parles-tu français ?"]],"倒装时动词和主语之间用连字符。"],"时间段 de…à…":["时间段",[["从","de"],["到","à"],["例句","La pause est de dix heures à dix heures quinze."]],"从几点到几点：de…à…。"],"国籍阴阳性":["国籍",[["阳性","chinois"],["阴性","chinoise"],["女性表达","Je suis chinoise."]],"用作形容词时与主语性别配合。"],"亲属关系":["亲属关系",[["父／母","père / mère"],["兄弟／姐妹","frère / sœur"],["儿／女","fils / fille"],["舅叔／姑姨","oncle / tante"],["表／堂亲","cousin / cousine"],["侄／甥","neveu / nièce"]],"de + 人名：表示某人的……。"],"mon / ma / mes":["我的",[["阳性单数","mon père"],["阴性单数","ma mère"],["复数","mes enfants"],["元音前阴性","mon amie"]],"后面名词决定用 mon、ma 还是 mes。"],"ton / ta / tes":["你的（tu）",[["阳性单数","ton père"],["阴性单数","ta sœur"],["复数","tes amis"],["元音前阴性","ton amie"]],"tu 的“你的”；看名词单复数和阴阳性。"],"son / sa / ses":["他／她的",[["阳性单数","son père"],["阴性单数","sa sœur"],["复数","ses enfants"],["元音前阴性","son amie"]],"取决于后面名词，不取决于拥有者是男是女。"],"元音前例外":["元音前阴性单数",[["我的女性朋友","mon amie"],["你的女性朋友","ton amie"],["他／她的女性朋友","son amie"],["我的汽车","mon auto"]],"阴性名词以元音或哑音 h 开头时用 mon / ton / son。"],"S / SS 发音":["S / SS",[["毒药","poison"],["鱼","poisson"],["玫瑰","rose"],["甜点","dessert"]],"元音之间单 s 常发 /z/，双 ss 发 /s/。"],"词尾 -ent":["词尾 -ent",[["他们说","ils parlent"],["她们到达","elles arrivent"],["你们说","vous parlez"]],"第三人称复数动词词尾 -ent 通常不发音；-ez 发音。"],"课堂听力与问句":["时间问句",[["现在几点","Quelle heure est-il ?"],["几点","À quelle heure ?"],["口语问现在几点","Il est quelle heure ?"]],"先抓 heure 识别是在问时间。"],"个人介绍":["个人介绍",[["姓名","Je m’appelle ..."],["住址","J’habite à Laval."],["国籍","Je suis chinoise."],["来源","Je viens de Chine."]],"注意 à + 城市。"],"地点与问句":["居住地问句",[["正式","Où habitez-vous ?"],["非正式","Tu habites où ?"],["回答","J’habite à Laval."]],"où 表示“哪里”。"],"-ILL 例外":["-ILL 发音",[["常见","fille"],["例外","ville"],["例外","mille"],["例外","village"]],"讲义提醒 ville、mille、village 为例外。"],"du…au…":["星期范围",[["从周二","du mardi"],["到周六","au samedi"],["整句","du mardi au samedi"]],"du…au…表示星期或日期范围。"]};
+function addMiniMockKnowledge(parent,topic){
+ const known={'-ER 现在时':'er','时间表达':'time','位置介词':'position'};
+ if(known[topic]){addKnowledgeToggle(parent,known[topic]);return}
+ const entry=miniKnowledgeCards[topic];if(!entry)return;
+ const [title,rows,note]=entry;
+ const details=document.createElement('details');details.style.cssText='border:1px solid #8a9e9470;border-radius:12px;margin:14px 0;padding:12px';
+ const summary=document.createElement('summary');summary.textContent='📖 点开复习：'+topic;summary.style.cssText='cursor:pointer;font-weight:600';details.append(summary);
+ const name=document.createElement('h3');name.textContent=title;details.append(name);
+ const table=document.createElement('table');table.className='studyTable';table.style.width='100%';
+ for(const cells of rows){const tr=table.insertRow();const left=tr.insertCell();left.textContent=cells[0];left.style.fontSize='14px';const right=tr.insertCell();const val=cells[1];
+ if(/[0-9]/.test(val)&&/[=]/.test(val)){right.textContent=val}else{const b=document.createElement('button');b.className='word';b.style.cssText='font-size:15px;text-align:left;white-space:normal';b.textContent=val;b.onclick=()=>say(val.split(' / ')[0]);right.append(b)}}
+ details.append(table);const tip=document.createElement('p');tip.className='intro';tip.textContent=note;details.append(tip);parent.append(details)
+}
 function renderMiniMock(){
  const m=$('menu'),root=$('root');m.replaceChildren();root.replaceChildren();$('controls').hidden=false;$('focus').hidden=true;
  menuButton(m,'‹ 首页','',()=>navigate(''));
@@ -1111,7 +1126,7 @@ function renderMiniMock(){
  const label=document.createElement('p');label.textContent='参考答案：';a.append(label);
  const ans=document.createElement('div');ans.append(decWord(answer));a.append(ans);
  const why=document.createElement('p');why.className='note';why.textContent=note;a.append(why);
- const k=document.createElement('p');k.textContent='📖 对应知识点：'+topic;a.append(k);
+ addMiniMockKnowledge(a,topic);
  const yes=document.createElement('button');yes.textContent='✓ 会了 · 下一题';yes.style.cssText='display:block;width:100%;padding:13px;margin-top:12px';yes.onclick=()=>{mockKnown++;mockAt++;mockReveal=false;renderMiniMock();window.scrollTo(0,0)};a.append(yes);
  const no=document.createElement('button');no.textContent='↻ 需要复习 · 下一题';no.style.cssText='display:block;width:100%;padding:13px;margin-top:8px';no.onclick=()=>{mockDifficult.push(mockAt);mockAt++;mockReveal=false;renderMiniMock();window.scrollTo(0,0)};a.append(no);
  }
