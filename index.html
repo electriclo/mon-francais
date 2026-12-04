@@ -400,12 +400,60 @@ const dayDec02=[
 ["___ deux sœurs ont 10 et 12 ans.","sœurs 为复数，选 ses。"]
 ],"2026-12-02 · 教材 p.105；以印刷题目为准"]
 ];
-const datedLessons=[{date:'2026-11-19',day:2,sections:lessons.p26},{date:'2026-11-20',day:3,sections:day3},{date:'2026-11-23',day:4,sections:day4},{date:'2026-11-24',day:5,sections:day5},{date:'2026-11-25',day:6,sections:day6},{date:'2026-11-26',day:7,sections:day7},{date:'2026-11-30',day:8,sections:dayNov30},{date:'2026-12-01',day:9,sections:dayDec01},{date:'2026-12-02',day:10,sections:dayDec02}];
+const dayDec03=[
+["重点 · 听懂并组织位置问句（教材 p.147）",[
+["Est-ce qu’elle est à côté de Marie ?","她在 Marie 旁边吗？判断题：Est-ce que + 主语 + est + 位置表达 + 人或物。"],
+["Qui est à côté de Marie ?","谁在 Marie 旁边？Qui 问人，回答人名。"],
+["Est-ce qu’il est devant la porte ?","他在门前面吗？听到 Est-ce que，先判断是不是。"],
+["Qui est derrière Emma ?","谁在 Emma 后面？Qui + est + 位置表达。"],
+["Est-ce qu’il est entre Paul et Sophie ?","他在 Paul 和 Sophie 中间吗？entre A et B，中间用 et。"],
+["Est-ce qu’elle est près de la porte ?","她在门附近吗？près de 后接 de la porte。"],
+["Qui est à gauche de Julie ?","谁在 Julie 左边？à gauche de 后面要带 de。"],
+["Est-ce qu’il est dans la première rangée ?","他在第一排吗？dans 直接接 la première rangée。"],
+["Est-ce qu’il est juste à côté de Marie ?","他是不是紧挨着 Marie？juste à côté de = 紧挨着。"],
+["Est-ce que + il / elle + est + … ?","组句模板：先问句开头，再主语，再动词 est，最后位置。"],
+["Qui + est + … ?","问谁在某位置：Qui est + 位置表达 + 参照物？"],
+["La table est devant la porte ?","口语也可以用陈述句语序加升调提问；意思是桌子在门前吗？"]
+],"2026-12-03 · 教材 p.147 Qui est-ce ?；部分人名例句为组句练习，不代表原题逐字转录"],
+["位置介词 · 什么时候用 de / du（教材 p.146、148）",[
+["sur / sous / dans","在上面／下面／里面：直接接 le / la / les，不加 de。"],
+["devant / derrière / entre","在前／后／两者之间：直接接冠词；entre A et B。"],
+["à gauche de / à droite de","在左／右边：固定带 de。"],
+["à côté de / en face de","在旁边／对面：固定带 de。"],
+["au-dessus de / au-dessous de","在上方／下方：固定带 de；与 sur / sous 区分。"],
+["au centre de / au milieu de","在中心／中间：固定带 de。"],
+["au fond de / au bout de / au bord de / au coin de","在深处／尽头／边缘／角落：固定带 de。"],
+["près de / loin de","在附近／远离：固定带 de。"],
+["à gauche du bureau","de + le = du；阳性单数。"],
+["à gauche de la table","de + la 不缩合；阴性单数。"],
+["près de l’école","de + l’；元音或哑音 h 开头。"],
+["à côté des tables","de + les = des；复数。"],
+["sur le bureau / à côté du bureau","对比：sur 不带 de；à côté de 带 de，因此后者变 du。"]
+],"2026-12-03 · 教材 p.146 位置图 A–O；p.148 位置表达分类；课堂手写笔记"],
+["课堂指令 · Phrase mystère（教材 p.141）",[
+["Rayez les nombres.","划掉数字。"],
+["Encerclez les jours de la semaine.","把星期圈起来。"],
+["Soulignez les objets de la classe.","给教室物品画下划线。"],
+["Cochez les mois.","给月份打勾。"],
+["Copiez ici les mots qui restent.","把剩余的词抄在这里。"],
+["Vous venez d’écrire une consigne en français.","你刚刚用法语写了一条指令。"]
+],"2026-12-03 · Phrase mystère p.141 印刷讲义"],
+["形容词 · 阳性与阴性（课堂手写笔记）",[
+["calme → calme","冷静的；阴阳性形式相同。"],
+["intelligent → intelligente","聪明的；阴性加 -e。"],
+["gentil → gentille","友善的；阴性变 -ille。"],
+["patient → patiente","有耐心的；阴性加 -e。"],
+["créatif → créative","有创造力的；-f 变 -ve。"],
+["organisé → organisée","有条理的；阴性加 -e。"],
+["motivé → motivée","积极的；阴性加 -e。"]
+],"2026-12-03 · 当天手写课堂笔记；以清晰可辨内容为准"]
+];
+const datedLessons=[{date:'2026-11-19',day:2,sections:lessons.p26},{date:'2026-11-20',day:3,sections:day3},{date:'2026-11-23',day:4,sections:day4},{date:'2026-11-24',day:5,sections:day5},{date:'2026-11-25',day:6,sections:day6},{date:'2026-11-26',day:7,sections:day7},{date:'2026-11-30',day:8,sections:dayNov30},{date:'2026-12-01',day:9,sections:dayDec01},{date:'2026-12-02',day:10,sections:dayDec02},{date:'2026-12-03',day:11,sections:dayDec03}];
 function localDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function todaysLesson(){return datedLessons.find(x=>x.date===localDate())}
 function archiveTopics(){if(localDate()<='2026-11-20')return;const add=(b,title,ids,rs=[])=>blocks[b].topics.push([title,[],null,ids,rs]);function extend(b,i,ids,rs=[]){blocks[b].topics[i][3]=ids;blocks[b].topics[i][4]=rs}
 extend('vocab',0,[12]);extend('vocab',2,[10]);extend('vocab',3,[14,15,18]);blocks.vocab.topics[5]=['数字 1–100',[],null,[17]];add('vocab','职业',[2]);add('vocab','家庭与婚姻',[7,9]);extend('grammar',0,[5,11]);extend('grammar',1,[],[5]);extend('grammar',2,[],[6]);extend('grammar',3,[],[4]);add('grammar','Être 与 Avoir',[],[2,3]);add('grammar','定冠词与省音',[],[0,1]);extend('dialog',1,[0,1,13]);extend('dialog',2,[16]);extend('dialog',3,[14,15]);add('dialog','家庭与婚姻状况',[7,9]);extend('sound',2,[3]);add('review','优先：Être / Avoir 与家庭问答',[6,8,7,9]);add('review','数字、星期、月份、四季',[17,18,14,15]);}
-archiveTopics();blocks.journal.topics.unshift(['2026年12月2日 · 主有形容词与发音',[],'dayDec02',dayDec02.map((_,i)=>i)]);blocks.vocab.topics.push(['Jour 4 · 身体状态、数字、星期与国家',[],'day4',[0,1,7,11,12]]);blocks.grammar.topics.push(['Jour 4 · 动词、否定与发音',[],'day4rules',[0,1,2,3]]);blocks.dialog.topics.push(['Jour 4 · 婚姻、孩子与年龄',[],'day4',[2,4,6]]);blocks.review.topics.unshift(['明日 mini test · 必看',[],'day4',[2,3,4,5,6,9,10]]);blocks.review.topics.push(['明日 mini test · 数字、发音与词汇',[],'day4',[0,1,7,8,11,12]]);blocks.journal.topics.unshift(['2026年11月26日 · 第1–5页 · 问句、时间与日期',[],'day7',[0,1,2,3,4,5,6,7]]);blocks.dialog.topics.push(['11月26日 · 语调、Est-ce que、倒装',[],'day7',[0]]);blocks.dialog.topics.push(['11月26日 · 午餐问句三种形式',[],'day7',[2]]);blocks.vocab.topics.push(['11月26日 · 问候、告别与时间表达',[],'day7',[3,4,5]]);blocks.vocab.topics.push(['11月26日 · 时间、星期与月份',[],'day7',[6,7,8]]);blocks.dialog.topics.push(['11月26日 · 问时间、星期及日期',[],'day7',[6,7]]);blocks.vocab.topics.push(['11月26日 · 课堂补充词汇',[],'day7',[1]]);blocks.grammar.topics.unshift(['11月26日 · 问句三种形式',[],'day7',[0]]);blocks.journal.topics.unshift(['2026年11月25日 · 第1–4页 · 含重点 Être / Avoir',[],'day6',[0,1,2,3,4,5,6]]);blocks.dialog.topics.push(['11月25日 · 邮编问答',[],'day6',[0]]);blocks.vocab.topics.push(['11月25日 · 数字与发音词汇',[],'day6',[1,2]]);blocks.vocab.topics.push(['11月25日 · 出生日期和出生年份',[],'day6',[3]]);blocks.grammar.topics.unshift(['11月25日 · Être / Avoir 三种形式',[],'day6',[4,5,6]]);blocks.review.topics.unshift(['重点 · 11月25日动词三种变式',[],'day6',[4,5,6]]);blocks.journal.topics.unshift(['2026年11月24日 · 第1–9页 · 课堂记录',[],'day5',[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]]);blocks.dialog.topics.push(['11月24日 · Quel / Quelle、Es-tu、Est-ce que',[],'day5',[0,3]]);blocks.dialog.topics.push(['11月24日 · 教材 p.55 问句练习',[],'day5',[10]]);blocks.dialog.topics.push(['11月24日 · 教材 p.54 问句练习',[],'day5',[13]]);blocks.dialog.topics.push(['11月24日 · 教材 p.17 个人信息问句',[],'day5',[16]]);blocks.dialog.topics.push(['11月24日 · 电话与住址问句',[],'day5',[17,19]]);blocks.dialog.topics.push(['11月24日 · 教材 p.3 报名登记对话',[],'day5',[20,21]]);blocks.vocab.topics.push(['11月24日 · 地址与登记词汇',[],'day5',[18]]);blocks.vocab.topics.push(['11月24日 · 身体感觉、需要与顺序词',[],'day5',[4,5]]);blocks.vocab.topics.push(['11月24日 · 孩子排行与数学词汇',[],'day5',[6,7]]);blocks.journal.topics.push(['2026年11月23日 · Jour 4',[],'day4',day4.map((_,i)=>i)]);blocks.journal.topics.push(['2026年11月23日 · 语法补充',[],'day4rules',day4rules.map((_,i)=>i)]);blocks.journal.topics.push(['2026年11月20日 · Jour 3',[],null,day3.map((_,i)=>i),day3rules.map((_,i)=>i)]);
+archiveTopics();blocks.journal.topics.unshift(['2026年12月3日 · 位置问句、介词与形容词',[],'dayDec03',dayDec03.map((_,i)=>i)]);blocks.journal.topics.unshift(['2026年12月2日 · 主有形容词与发音',[],'dayDec02',dayDec02.map((_,i)=>i)]);blocks.vocab.topics.push(['Jour 4 · 身体状态、数字、星期与国家',[],'day4',[0,1,7,11,12]]);blocks.grammar.topics.push(['Jour 4 · 动词、否定与发音',[],'day4rules',[0,1,2,3]]);blocks.dialog.topics.push(['Jour 4 · 婚姻、孩子与年龄',[],'day4',[2,4,6]]);blocks.review.topics.unshift(['明日 mini test · 必看',[],'day4',[2,3,4,5,6,9,10]]);blocks.review.topics.push(['明日 mini test · 数字、发音与词汇',[],'day4',[0,1,7,8,11,12]]);blocks.journal.topics.unshift(['2026年11月26日 · 第1–5页 · 问句、时间与日期',[],'day7',[0,1,2,3,4,5,6,7]]);blocks.dialog.topics.push(['11月26日 · 语调、Est-ce que、倒装',[],'day7',[0]]);blocks.dialog.topics.push(['11月26日 · 午餐问句三种形式',[],'day7',[2]]);blocks.vocab.topics.push(['11月26日 · 问候、告别与时间表达',[],'day7',[3,4,5]]);blocks.vocab.topics.push(['11月26日 · 时间、星期与月份',[],'day7',[6,7,8]]);blocks.dialog.topics.push(['11月26日 · 问时间、星期及日期',[],'day7',[6,7]]);blocks.vocab.topics.push(['11月26日 · 课堂补充词汇',[],'day7',[1]]);blocks.grammar.topics.unshift(['11月26日 · 问句三种形式',[],'day7',[0]]);blocks.journal.topics.unshift(['2026年11月25日 · 第1–4页 · 含重点 Être / Avoir',[],'day6',[0,1,2,3,4,5,6]]);blocks.dialog.topics.push(['11月25日 · 邮编问答',[],'day6',[0]]);blocks.vocab.topics.push(['11月25日 · 数字与发音词汇',[],'day6',[1,2]]);blocks.vocab.topics.push(['11月25日 · 出生日期和出生年份',[],'day6',[3]]);blocks.grammar.topics.unshift(['11月25日 · Être / Avoir 三种形式',[],'day6',[4,5,6]]);blocks.review.topics.unshift(['重点 · 11月25日动词三种变式',[],'day6',[4,5,6]]);blocks.journal.topics.unshift(['2026年11月24日 · 第1–9页 · 课堂记录',[],'day5',[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]]);blocks.dialog.topics.push(['11月24日 · Quel / Quelle、Es-tu、Est-ce que',[],'day5',[0,3]]);blocks.dialog.topics.push(['11月24日 · 教材 p.55 问句练习',[],'day5',[10]]);blocks.dialog.topics.push(['11月24日 · 教材 p.54 问句练习',[],'day5',[13]]);blocks.dialog.topics.push(['11月24日 · 教材 p.17 个人信息问句',[],'day5',[16]]);blocks.dialog.topics.push(['11月24日 · 电话与住址问句',[],'day5',[17,19]]);blocks.dialog.topics.push(['11月24日 · 教材 p.3 报名登记对话',[],'day5',[20,21]]);blocks.vocab.topics.push(['11月24日 · 地址与登记词汇',[],'day5',[18]]);blocks.vocab.topics.push(['11月24日 · 身体感觉、需要与顺序词',[],'day5',[4,5]]);blocks.vocab.topics.push(['11月24日 · 孩子排行与数学词汇',[],'day5',[6,7]]);blocks.journal.topics.push(['2026年11月23日 · Jour 4',[],'day4',day4.map((_,i)=>i)]);blocks.journal.topics.push(['2026年11月23日 · 语法补充',[],'day4rules',day4rules.map((_,i)=>i)]);blocks.journal.topics.push(['2026年11月20日 · Jour 3',[],null,day3.map((_,i)=>i),day3rules.map((_,i)=>i)]);
 let activeBlock='',activeTopic=-1;let listenIndex=0,listenShown=false;const listenPool=Array.from(new Map([...lessons.p26,...day3].flatMap(s=>s[1]).filter(x=>typeof x[0]==='string'&&x[0].split(/\s+/).length>=2&&x[0].split(/\s+/).length<=14&&/[.!?]$/.test(x[0])&&!/[\/…]/.test(x[0])).map(x=>[x[0],x])).values());function renderListening(){let m=$('menu'),root=$('root');m.replaceChildren();root.replaceChildren();$('controls').hidden=false;$('focus').hidden=true;menuButton(m,'‹ 首页','',()=>{if(window.speechSynthesis)speechSynthesis.cancel();$('status').textContent='';navigate('')});let h=document.createElement('h2');h.textContent='🎧 听力练习 · Écoute';m.append(h);let p=document.createElement('p');p.textContent='先听，听不清可以重复；准备好再看原文。不计分。';root.append(p);if(!listenPool.length)return;let [fr,zh]=listenPool[listenIndex];let card=document.createElement('article');let count=document.createElement('p');count.textContent=(listenIndex+1)+' / '+listenPool.length;card.append(count);function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn; b.style.margin='4px';card.append(b)}btn('🔊 播放 / 重听',()=>say(fr));btn(listenShown?'隐藏原文':'显示原文与中文',()=>{listenShown=!listenShown;renderListening()});let answer=document.createElement('div');answer.style.cssText='padding:16px 0;font-size:1.2em';answer.textContent=listenShown?fr:'••••••••';card.append(answer);if(listenShown){let z=document.createElement('p');z.textContent=zh;card.append(z)}function step(i){if(window.speechSynthesis)speechSynthesis.cancel();$('status').textContent='';listenIndex=(i+listenPool.length)%listenPool.length;listenShown=false;renderListening()}btn('上一句',()=>step(listenIndex-1));btn('下一句',()=>step(listenIndex+1));btn('随机一句',()=>step(listenIndex+1+Math.floor(Math.random()*Math.max(1,listenPool.length-1))));root.append(card)}
 
 const blindQuestionPool=[
