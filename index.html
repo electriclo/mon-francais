@@ -62,18 +62,19 @@
 .dec03Table td,.dec03Table th{padding:8px 5px;border-bottom:1px solid #86998e50;text-align:left;font-size:14px;vertical-align:top}
 @media(min-width:620px){.dec03PairGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style><style>
-#verbCompare{margin:8px 0 14px;border:1px solid #a8b9aa;border-radius:12px;padding:9px;background:#f1f7f0}
-#verbCompare summary{font-size:15px;font-weight:700;cursor:pointer;padding:4px}
-.verbGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
-.verbCard{min-width:0;background:#fff;border:1px solid #dce6de;border-radius:9px;padding:6px}
-.verbCard h3{font-size:14px;margin:0 0 5px;color:#236246}
+#verbCompare{margin:7px 0 12px;border:1px solid #a8b9aa;border-radius:10px;padding:5px;background:#f1f7f0}
+#verbCompare summary{font-size:16px;font-weight:700;cursor:pointer;padding:5px 3px}
+.verbGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:5px}
+.verbCard{min-width:0;background:#fff;border:1px solid #dce6de;border-radius:6px;padding:4px 3px}
+.verbCard h3{font-size:16px;margin:0 0 3px;color:#236246}
 .verbCard table{width:100%;border-collapse:collapse;table-layout:fixed}
-.verbCard td{font-size:clamp(10px,2.6vw,13px);line-height:1.25;padding:5px 1px;border-top:1px solid #e6ede7;white-space:nowrap}
-.verbCard td:first-child{width:34%;color:#64736b}
-.verbCard td:last-child{font-weight:650}
-.verbCard button{border:0;background:transparent;padding:0;font:inherit;text-align:left;color:inherit;max-width:100%}
+.verbCard td{font-size:14px;line-height:1.2;padding:5px 0;border-top:1px solid #e6ede7;vertical-align:middle}
+.verbCard td:first-child{width:62%;font-weight:650;white-space:nowrap}
+.verbCard td:last-child{width:38%;font-size:13px;color:#526b59;text-align:right;white-space:nowrap}
+.verbCard button{border:0;background:transparent;padding:0;font:inherit;text-align:left;color:inherit}
 .verbCard button:focus-visible{outline:2px solid #37765e}
-@media(prefers-color-scheme:dark){#verbCompare{background:#24362b;border-color:#526b59}.verbCard{background:#26312a;border-color:#45584b}.verbCard td{border-color:#405347}.verbCard h3{color:#a6d8b3}}
+@media(max-width:370px){.verbCard td{font-size:13px}.verbCard td:last-child{font-size:12px}.verbCard h3{font-size:15px}}
+@media(prefers-color-scheme:dark){#verbCompare{background:#24362b;border-color:#526b59}.verbCard{background:#26312a;border-color:#45584b}.verbCard td{border-color:#405347}.verbCard td:last-child{color:#b6d0bf}.verbCard h3{color:#a6d8b3}}
 </style></head><body><header><small>我的法语课堂 · 2026 · 11月18日开学</small><h1>Mon français</h1><p><small>按主题学习 · 按日期追溯课堂笔记</small></p><p>点击单词发音，点击整句听完整表达。</p></header><main><details id="verbCompare" open><summary>四个常用动词 · 一屏变位对照（点词发音）</summary><div class="verbGrid" id="verbCompareGrid"></div></details><div id="menu"></div><nav id="controls" hidden><select id="speed" aria-label="语速"><option value="1">正常 1×</option><option value=".8">稍慢 0.8×</option><option value=".6">慢速 0.6×</option><option value=".4">超慢速 0.4×</option><option value=".3">精听 0.3×</option><option value=".25">逐词慢读 0.25×</option><option value=".2">逐词慢读 0.2×</option></select><button id="hide">隐藏中文</button><button id="test">测试声音</button><button id="stop">停止</button><button id="notes">隐藏语法</button><button id="focus">只看问句</button><div id="status" role="status"></div></nav><div id="root"></div><p><small>发音使用设备语音合成，优先加拿大法语；若设备没有该语音则使用其他法语语音。单词孤立发音与整句连读可能不同。</small></p></main><script>
 const lessons={p26:[["正式问法 · Vous",[
 ["Bonjour, comment ça va ?","你好，最近怎么样？",1],["Ça va bien, merci.","我很好，谢谢。"],["Quel est votre nom ?","您叫什么名字？",1],["Je m’appelle Maria Gomez et vous ?","我叫 Maria Gomez，您呢？",1],["Moi, je m’appelle Kuy Fing.","我叫 Kuy Fing。"],["De quel pays vous venez ?","您来自哪个国家？",1],["Je viens du Salvador et vous ?","我来自萨尔瓦多，您呢？",1],["Moi, je viens de Chine.","我来自中国。"]]],["非正式问法 · Tu",[
@@ -1424,22 +1425,29 @@ function whyInline(title){const map=[[/^天气/,[0,1]],[/^动词三组|^喜好�
 
 (function(){
 const verbs=[
-['Être · 是',['suis','es','est','sommes','êtes','sont']],
-['Avoir · 有',['ai','as','a','avons','avez','ont']],
-['Aller · 去',['vais','vas','va','allons','allez','vont']],
-['Faire · 做',['fais','fais','fait','faisons','faites','font']]
+['Être · 是',['suis','es','est','sommes','êtes','sont'],['我是','你是','他/她是','我们是','您/你们是','他们/她们是']],
+['Avoir · 有',['ai','as','a','avons','avez','ont'],['我有','你有','他/她有','我们有','您/你们有','他们/她们有']],
+['Aller · 去',['vais','vas','va','allons','allez','vont'],['我去','你去','他/她去','我们去','您/你们去','他们/她们去']],
+['Faire · 做',['fais','fais','fait','faisons','faites','font'],['我做','你做','他/她做','我们做','您/你们做','他们/她们做']]
 ];
-const pronouns=['Je','Tu','Il/Elle','Nous','Vous','Ils/Elles'];
+const subjects=['Je','Tu','Il/Elle','Nous','Vous','Ils/Elles'];
+const shortSubjects=['Je','Tu','Il/Elle','Nous','Vous','Ils/Elles'];
 const grid=document.getElementById('verbCompareGrid');
-for(const [title,forms] of verbs){
+for(const [title,forms,translations] of verbs){
  const card=document.createElement('section');card.className='verbCard';
  const h=document.createElement('h3');h.textContent=title;card.append(h);
  const table=document.createElement('table');const tbody=document.createElement('tbody');
- forms.forEach((form,i)=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=pronouns[i];const b=document.createElement('td');const btn=document.createElement('button');const p=i===0&&title.startsWith('Avoir')?'J’':pronouns[i]==='Il/Elle'?'Il/Elle':pronouns[i]==='Ils/Elles'?'Ils/Elles':pronouns[i];btn.textContent=p+' '+form;btn.title='点击朗读 '+btn.textContent;btn.onclick=()=>say((i===0&&title.startsWith('Avoir')?'J’'+form:p+' '+form).replaceAll('/',' ou '));b.append(btn);tr.append(a,b);tbody.append(tr)});
+ forms.forEach((form,i)=>{
+ const tr=document.createElement('tr'),fr=document.createElement('td'),zh=document.createElement('td'),btn=document.createElement('button');
+ const subject=i===0&&title.startsWith('Avoir')?'J’':shortSubjects[i];
+ const phrase=subject==='J’'?'J’'+form:subject+' '+form;
+ btn.textContent=phrase;btn.title='点击朗读：'+phrase;
+ btn.onclick=()=>say(phrase.replace('Il/Elle','Il').replace('Ils/Elles','Ils'));
+ fr.append(btn);zh.textContent=translations[i];tr.append(fr,zh);tbody.append(tr);
+ });
  table.append(tbody);card.append(table);grid.append(card);
 }
 })();
-
 installGlobalSearch();
 $('notes').onclick=()=>{$('notes').textContent=document.body.classList.toggle('noNotes')?'显示语法':'隐藏语法'};$('hide').onclick=()=>{$('hide').textContent=document.body.classList.toggle('hide')?'显示中文':'隐藏中文'};$('focus').onclick=()=>{questions=!questions;$('focus').textContent=questions?'显示全部':'只看问句';render()};$('test').onclick=()=>say('Bonjour, comment ça va ?');$('stop').onclick=()=>{current=null;if(window.speechSynthesis)speechSynthesis.cancel();$('status').textContent=''};render();
 </script></body></html>
