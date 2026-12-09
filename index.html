@@ -1194,19 +1194,37 @@ function bindWordGesture(button,sentence,word,meaningBox){
  button.addEventListener('contextmenu',e=>{e.preventDefault();stopTimer();if(!held){held=true;say(word)}});
  button.addEventListener('click',e=>{e.preventDefault();if(held){held=false;return}say(sentence)});
 }
+// Keep separate questions and examples separately tappable.
+// Only split a slash-list when each part is a complete sentence/question.
+function splitSpokenSentences(value){
+ const text=String(value).trim();
+ const slashParts=text.split(/\s+\/\s+/).map(x=>x.trim()).filter(Boolean);
+ if(slashParts.length>1&&slashParts.every(x=>/[.!?？。！]$/.test(x)))return slashParts;
+ // Multiple complete sentences in a single learning example.
+ const sentences=text.split(/(?<=[.!?？。！])\s+(?=[A-ZÀ-ÖØ-ÞÉÈÊÎÔÙÛÇ])/u).filter(Boolean);
+ return sentences.length>1?sentences:[text];
+}
 function sentenceWithPressWords(target,sentence,meaningBox){
- const chunks=String(sentence).split(/(\s+)/);
- for(const chunk of chunks){
-  if(!chunk)continue;
-  if(/^\s+$/.test(chunk)){target.append(document.createTextNode(chunk));continue}
-  const word=chunk.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
-  if(!word){target.append(document.createTextNode(chunk));continue}
-  const at=chunk.indexOf(word),lead=chunk.slice(0,at),tail=chunk.slice(at+word.length);
-  if(lead)target.append(document.createTextNode(lead));
-  const b=document.createElement('button');b.type='button';b.className='word';b.textContent=word;
-  b.style.cssText='font-size:inherit;padding:2px 3px;white-space:normal;touch-action:pan-y';
-  bindWordGesture(b,sentence,word,meaningBox);target.append(b);
-  if(tail)target.append(document.createTextNode(tail));
+ const parts=splitSpokenSentences(sentence);
+ for(const [i,part] of parts.entries()){
+  const row=parts.length>1?document.createElement('div'):target;
+  if(parts.length>1){
+    row.style.cssText='display:block;padding:6px 0;border-bottom:1px solid #8a9e9428;line-height:1.7';
+    target.append(row);
+  }
+  const chunks=part.split(/(\s+)/);
+  for(const chunk of chunks){
+   if(!chunk)continue;
+   if(/^\s+$/.test(chunk)){row.append(document.createTextNode(chunk));continue}
+   const word=chunk.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
+   if(!word){row.append(document.createTextNode(chunk));continue}
+   const at=chunk.indexOf(word),lead=chunk.slice(0,at),tail=chunk.slice(at+word.length);
+   if(lead)row.append(document.createTextNode(lead));
+   const button=document.createElement('button');button.type='button';button.className='word';button.textContent=word;
+   button.style.cssText='font-size:inherit;padding:2px 3px;white-space:normal;touch-action:pan-y';
+   bindWordGesture(button,part,word,meaningBox);row.append(button);
+   if(tail)row.append(document.createTextNode(tail));
+  }
  }
 }
 function dec03Tokens(parent,fr){
