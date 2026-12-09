@@ -1195,11 +1195,11 @@ function bindWordGesture(button,sentence,word,meaningBox){
  button.addEventListener('click',e=>{e.preventDefault();if(held){held=false;return}say(sentence)});
 }
 function sentenceWithPressWords(target,sentence,meaningBox){
- const chunks=String(sentence).split(/(\\s+)/);
+ const chunks=String(sentence).split(/(\s+)/);
  for(const chunk of chunks){
   if(!chunk)continue;
-  if(/^\\s+$/.test(chunk)){target.append(document.createTextNode(chunk));continue}
-  const word=chunk.replace(/^[^\\p{L}]+|[^\\p{L}]+$/gu,'');
+  if(/^\s+$/.test(chunk)){target.append(document.createTextNode(chunk));continue}
+  const word=chunk.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
   if(!word){target.append(document.createTextNode(chunk));continue}
   const at=chunk.indexOf(word),lead=chunk.slice(0,at),tail=chunk.slice(at+word.length);
   if(lead)target.append(document.createTextNode(lead));
