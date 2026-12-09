@@ -1451,7 +1451,7 @@ const miniMock=[
  ['发音','下列哪个词的 -ill 发音属于讲义例外：fille 还是 ville？','ville','ville 的 -ill 不像 fille；讲义列出 ville、village、mille。','-ILL 例外'],
  ['星期区间','填空：Le restaurant est ouvert ___ mardi ___ samedi.','du / au','du ... au ... 表示从星期二到星期六。','du…au…']
 ];
-let mockAt=0,mockReveal=false,mockKnown=0,mockDifficult=[],mockResponses={};
+let mockAt=0,mockReveal=false,mockRatings={},mockResponses={};
 const mockQuestionPool=[...miniMock,...dailyQuizBank.map(q=>[q.cat,q.prompt,q.answer,q.note,(/时间|heure/.test(q.cat)?'时间表达':/动词|变位/.test(q.cat)?'-ER 现在时':q.cat)])];
 let mockQueue=miniMock.map((_,i)=>i),mockMode='固定30题';
 let mockMissIds=[];
@@ -1465,7 +1465,7 @@ function randomMockQueue(size=10){
  return pool.slice(0,Math.min(size,pool.length))
 }
 function startMockMode(mode){
- mockMode=mode;mockAt=0;mockReveal=false;mockKnown=0;mockDifficult=[];mockResponses={};
+ mockMode=mode;mockAt=0;mockReveal=false;mockRatings={};mockResponses={};
  if(mode==='只练错题')mockQueue=mockQuestionPool.map((_,i)=>i).filter(i=>mockMissIds.includes(mockId(i)));
  else if(mode==='随机10题')mockQueue=randomMockQueue(10);
  else if(mode==='随机20题')mockQueue=randomMockQueue(20);
@@ -1506,9 +1506,9 @@ function renderMiniMock(){
  if(!total){const empty=document.createElement('p');empty.textContent='目前没有已标记的错题。可以先做随机题，答错时选择「需要复习」。';root.append(empty);mockModesButtons(root);return}
  if(mockAt>=total){
   const result=document.createElement('article');
-  const title=document.createElement('h2');title.textContent='完成 '+total+' 题 · 本轮自评掌握 '+mockKnown+' 题';result.append(title);
-  const msg=document.createElement('p');msg.textContent='本轮需复习：'+(mockDifficult.map(i=>mockQuestionPool[i][4]).filter((v,i,a)=>a.indexOf(v)===i).join('、')||'暂无')+'。已保存错题 '+mockMissIds.length+' 道。';result.append(msg);
-  mockModesButtons(result);root.append(result);return
+  const rated=mockQueue.filter((_,i)=>Object.hasOwn(mockRatings,i));const known=mockQueue.filter((_,i)=>mockRatings[i]===true).length;const difficult=mockQueue.filter((_,i)=>mockRatings[i]===false);const title=document.createElement('h2');title.textContent='本轮已评 '+rated.length+' / '+total+' 题 · 已掌握 '+known+' 题 · 需复习 '+difficult.length+' 题 · 未评 '+(total-rated.length)+' 题';result.append(title);
+  const msg=document.createElement('p');msg.textContent='本轮需复习：'+(difficult.map(i=>mockQuestionPool[i][4]).filter((v,i,a)=>a.indexOf(v)===i).join('、')||'暂无')+'。历史待复习错题库（含本轮） '+mockMissIds.length+' 道。';result.append(msg);
+  if(rated.length<total){const resume=document.createElement('button');resume.textContent='继续未评题目';resume.onclick=()=>{mockAt=mockQueue.findIndex((_,i)=>!Object.hasOwn(mockRatings,i));mockReveal=false;renderMiniMock()};result.append(resume)}mockModesButtons(result);root.append(result);return
  }
  const chooser=document.createElement('select');chooser.setAttribute('aria-label','跳转本轮题号');chooser.style.cssText='width:100%;padding:10px;margin:8px 0';
  mockQueue.forEach((id,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent='第 '+(i+1)+' 题 · '+mockQuestionPool[id][0];chooser.append(option)});
@@ -1527,7 +1527,7 @@ function renderMiniMock(){
   const ans=document.createElement('div');ans.append(decWord(answer));art.append(ans);
   const why=document.createElement('p');why.className='note';why.textContent=note;art.append(why);
   addMiniMockKnowledge(art,topic);
-  const next=known=>{recordMockResult(id,known);if(known)mockKnown++;else if(!mockDifficult.includes(id))mockDifficult.push(id);mockAt++;mockReveal=false;renderMiniMock();window.scrollTo(0,0)};
+  const next=known=>{recordMockResult(id,known);mockRatings[mockAt]=known;mockAt++;mockReveal=false;renderMiniMock();window.scrollTo(0,0)};
   const yes=document.createElement('button');yes.textContent='✓ 会了 · 下一题';yes.style.cssText='display:block;width:100%;padding:13px;margin-top:12px';yes.onclick=()=>next(true);art.append(yes);
   const no=document.createElement('button');no.textContent='↻ 需要复习 · 下一题';no.style.cssText='display:block;width:100%;padding:13px;margin-top:8px';no.onclick=()=>next(false);art.append(no)
  }
