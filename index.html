@@ -1213,7 +1213,25 @@ function renderDec03Positions(title,items,source){
  const more=document.createElement('details');const sum=document.createElement('summary');sum.textContent='展开本日笔记原始条目 · '+items.length+' 条';more.append(sum);
  for(const [fr,zh] of items){const item=document.createElement('div');item.className='dec03Line';dec03Tokens(item,fr);const p=document.createElement('div');p.className='zh';p.textContent=zh;item.append(p);more.append(item)}a.append(more,sourceDisclosure(source));return true
 }
+
+function renderDec08Possessives(title,items,source){
+ const a=document.createElement('article');a.className='compactList';
+ const h=document.createElement('h2');h.textContent=title;a.append(h);
+ const p=document.createElement('p');p.className='intro';p.textContent='先看后面名词的性别和数量，而不是拥有者男女。点击法语词听发音。';a.append(p);
+ const rows=[['我的','mon','ma','mes'],['你的','ton','ta','tes'],['他／她的','son','sa','ses'],['我们的','notre','notre','nos'],['您／你们的','votre','votre','vos'],['他们／她们的','leur','leur','leurs']];
+ const table=document.createElement('table');table.className='studyTable';table.style.cssText='width:100%;table-layout:fixed';
+ const th=table.createTHead().insertRow();
+ for(const label of ['谁的','阳性','阴性','复数']){const x=document.createElement('th');x.textContent=label;x.style.cssText='font-size:13px;padding:7px 2px;white-space:nowrap';th.append(x)}
+ const body=table.createTBody();
+ for(const row of rows){const tr=body.insertRow();row.forEach((x,i)=>{const td=tr.insertCell();td.style.cssText='padding:8px 2px;font-size:14px;text-align:center;white-space:nowrap';if(i===0){td.textContent=x;td.style.fontSize='12px';return}const b=document.createElement('button');b.textContent=x;b.className='word';b.style.cssText='font-size:16px;padding:2px 1px;font-weight:650';b.onclick=()=>say(x);td.append(b)})}
+ a.append(table);
+ const tip=document.createElement('p');tip.className='note';tip.textContent='对照：mon père（我的爸爸）／ma mère（我的妈妈）／mes parents（我的父母）；son frère（他／她的兄弟）／sa sœur（他／她的姐妹）／ses enfants（他／她的孩子们）。';a.append(tip);
+ const d=document.createElement('details');const sm=document.createElement('summary');sm.textContent='展开课堂规则与逐条说明';d.append(sm);
+ for(const [fr,zh] of items){const p=document.createElement('p');p.style.cssText='margin:8px 0;line-height:1.5';const b=document.createElement('button');b.className='word';b.textContent=fr;b.style.fontSize='15px';b.onclick=()=>say(fr);p.append(b,document.createTextNode(' — '+zh));d.append(p)}
+ a.append(d,sourceDisclosure(source));$('root').append(a);return true
+}
 function specialTable(title,items,date){
+ if(/^今日重点 · 物主限定词一屏对照/.test(title))return renderDec08Possessives(title,items,date);
  if(/^重点 · 听懂并组织位置问句/.test(title))return renderDec03Questions(title,items,date);
  if(/^位置介词 · 什么时候用 de/.test(title))return renderDec03Positions(title,items,date);
  if(/^位置介词/.test(title))return compactPositionTable(title,items,date);
