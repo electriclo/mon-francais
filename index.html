@@ -81,7 +81,22 @@
 .readingExample>.zh{display:block;max-width:100%;font-size:14px;line-height:1.6;margin:6px 0 2px}
 .readingExample .word{font-size:inherit;overflow-wrap:normal;white-space:normal}
 .readingExample>div:not(.zh){display:block;width:100%;padding:7px 0;border-bottom:1px solid #8a9e9424}
-</style><style>.compactGrid.sentenceGrid{grid-template-columns:minmax(0,1fr)}.compactGrid.sentenceGrid .compactWord{display:block;min-width:0;padding:9px 4px;border-bottom:1px solid #8a9e9438}.compactGrid.sentenceGrid .zh{display:block;margin-top:5px;font-size:14px}.compactGrid.sentenceGrid .word{font-size:18px}.words{min-width:0;overflow-wrap:normal}.compactList .readingExample{display:block;min-width:0;width:100%}</style></head><body><header><small>我的法语课堂 · 2026 · 11月18日开学</small><h1>Mon français</h1><p><small>按主题学习 · 按日期追溯课堂笔记</small></p><p>点击单词发音，点击整句听完整表达。</p></header><main><details id="verbCompare" open><summary>四个常用动词 · 一屏变位对照（点词发音）</summary><div class="verbGrid" id="verbCompareGrid"></div></details><div id="menu"></div><nav id="controls" hidden><select id="speed" aria-label="语速"><option value="1">正常 1×</option><option value=".8">自然稍慢 0.8×</option><option value=".7">自然慢读 0.7×</option><option value=".6">慢速 0.6×</option><option value=".4">超慢速 0.4×</option><option value=".3">精听 0.3×</option><option value=".25">极慢 0.25×（设备可能限制）</option><option value=".2">极慢 0.2×（设备可能限制）</option></select><button id="hide">隐藏中文</button><button id="test">测试声音</button><button id="stop">停止</button><button id="wordBreakdown">逐词拆解上一句</button><button id="notes">隐藏语法</button><button id="focus">只看问句</button><div id="status" role="status"></div></nav><div id="root"></div><p><small>整句使用一次法语语音合成以保留自然连音；逐词拆解是独立模式，不能代表真实连读。实际发音和极慢速度受 iPhone／浏览器语音引擎影响，需要在设备上试听验证。</small></p></main><script>
+</style><style>.compactGrid.sentenceGrid{grid-template-columns:minmax(0,1fr)}.compactGrid.sentenceGrid .compactWord{display:block;min-width:0;padding:9px 4px;border-bottom:1px solid #8a9e9438}.compactGrid.sentenceGrid .zh{display:block;margin-top:5px;font-size:14px}.compactGrid.sentenceGrid .word{font-size:18px}.words{min-width:0;overflow-wrap:normal}.compactList .readingExample{display:block;min-width:0;width:100%}</style><style>
+/* Shared reading layout: French gets priority; Chinese never squeezes French on phones. */
+.readingExample{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;max-width:100%;min-width:0}
+.readingExample .frenchReading{display:block;min-width:0;width:100%;font-size:18px;line-height:1.8;overflow-wrap:normal;word-break:normal}
+.readingExample>.zh{display:block;width:100%;max-width:100%;font-size:13px;line-height:1.45;margin:0 0 3px;padding:0;opacity:.88}
+.readingExample .frenchReading .word{font-size:inherit;padding:1px 2px;line-height:1.5;white-space:normal;word-break:normal}
+.readingExample .frenchReading>div{display:block;width:100%;padding:6px 0;border-bottom:1px solid #8a9e9424}
+/* Only use a narrow Chinese column when there is enough real room for a French line. */
+@media(min-width:680px){
+ .readingExample{display:grid;grid-template-columns:minmax(0,3fr) minmax(130px,1fr);gap:14px;align-items:start}
+ .readingExample>.zh{width:auto;margin:4px 0 0}
+}
+.compactGrid.sentenceGrid{grid-template-columns:minmax(0,1fr)}
+.compactGrid.sentenceGrid .compactWord{display:block;max-width:100%}
+.compactGrid.sentenceGrid .compactWord>.zh{display:block;width:100%}
+</style></head><body><header><small>我的法语课堂 · 2026 · 11月18日开学</small><h1>Mon français</h1><p><small>按主题学习 · 按日期追溯课堂笔记</small></p><p>点击单词发音，点击整句听完整表达。</p></header><main><details id="verbCompare" open><summary>四个常用动词 · 一屏变位对照（点词发音）</summary><div class="verbGrid" id="verbCompareGrid"></div></details><div id="menu"></div><nav id="controls" hidden><select id="speed" aria-label="语速"><option value="1">正常 1×</option><option value=".8">自然稍慢 0.8×</option><option value=".7">自然慢读 0.7×</option><option value=".6">慢速 0.6×</option><option value=".4">超慢速 0.4×</option><option value=".3">精听 0.3×</option><option value=".25">极慢 0.25×（设备可能限制）</option><option value=".2">极慢 0.2×（设备可能限制）</option></select><button id="hide">隐藏中文</button><button id="test">测试声音</button><button id="stop">停止</button><button id="wordBreakdown">逐词拆解上一句</button><button id="notes">隐藏语法</button><button id="focus">只看问句</button><div id="status" role="status"></div></nav><div id="root"></div><p><small>整句使用一次法语语音合成以保留自然连音；逐词拆解是独立模式，不能代表真实连读。实际发音和极慢速度受 iPhone／浏览器语音引擎影响，需要在设备上试听验证。</small></p></main><script>
 const lessons={p26:[["正式问法 · Vous",[
 ["Bonjour, comment ça va ?","你好，最近怎么样？",1],["Ça va bien, merci.","我很好，谢谢。"],["Quel est votre nom ?","您叫什么名字？",1],["Je m’appelle Maria Gomez et vous ?","我叫 Maria Gomez，您呢？",1],["Moi, je m’appelle Kuy Fing.","我叫 Kuy Fing。"],["De quel pays vous venez ?","您来自哪个国家？",1],["Je viens du Salvador et vous ?","我来自萨尔瓦多，您呢？",1],["Moi, je viens de Chine.","我来自中国。"]]],["非正式问法 · Tu",[
 ["Bonjour, comment ça va ?","你好，最近怎么样？",1],["Ça va et toi ?","挺好的，你呢？",1],["Pas pire.","还不错。"],["Comment tu t’appelles ?","你叫什么名字？",1],["Je m’appelle Mustapha Ali.","我叫 Mustapha Ali。"],["Et toi, c’est quoi ton nom ?","你呢，你叫什么名字？",1],["Je suis Manolo Rodriguez.","我是 Manolo Rodriguez。"],["Tu viens d’où ?","你来自哪里？",1],["De Somalie et toi ?","来自索马里，你呢？",1],["Moi, je viens du Chili.","我来自智利。"]]]]};
@@ -1521,7 +1536,8 @@ function renderMiniMock(){
 // Shared full-width reading layout: each utterance is independently tappable.
 function appendReadingExample(host,fr,zh){
  const card=document.createElement('div');card.className='readingExample';
- sentenceWithPressWords(card,fr);
+ const french=document.createElement('div');french.className='frenchReading';
+ sentenceWithPressWords(french,fr);card.append(french);
  const translation=document.createElement('div');translation.className='zh';
  translation.textContent=zh;card.append(translation);host.append(card);
 }
