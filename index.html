@@ -1291,7 +1291,7 @@ function renderQuestionLessonCards(title,items,sourceDate){
  for(const [fr,zh] of items){
    const card=document.createElement('div');
    card.style.cssText='padding:12px 0;border-bottom:1px solid #8a9e9450';
-   const variants=fr.split(/\\s+\\/\\s+/);
+   const variants=fr.split(/\s+\/\s+/);
    for(const variant of variants){
      const line=document.createElement('div');
      line.style.cssText='font-size:18px;line-height:1.65;margin:4px 0;overflow-wrap:anywhere';
