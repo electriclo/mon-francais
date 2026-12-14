@@ -117,6 +117,13 @@ article table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-n
 article details>summary{color:var(--muted);font-size:13px}
 @media(max-width:390px){main,header{padding:12px}.studyDenseGrid .denseCell:not(.denseWide){grid-template-columns:minmax(0,1fr);gap:2px}.studyDenseGrid .denseCell:not(.denseWide) .zh{grid-column:1;text-align:left}}
 @media(prefers-color-scheme:dark){:root{--paper:#202a2e;--ink:#e6ecec;--muted:#b9c8ca;--rule:#43545a;--accent:#8ccbd8;--soft:#293b42;--canvas:#172024}button,select{background:var(--paper);color:var(--ink)}}
+</style><style id="adaptive-bilingual-lines">
+.studyDenseGrid .denseWide{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:2px}
+.studyDenseGrid .denseWide .denseFr{flex:0 1 auto;max-width:100%;min-width:0}
+.studyDenseGrid .denseWide .zh{flex:0 1 auto;margin-left:auto;text-align:right;max-width:100%;min-width:0}
+.studyDenseGrid .denseWide .definition,.studyDenseGrid .denseWide .note{flex:0 0 100%}
+.studyDenseGrid .denseWide .definition[hidden]{display:none}
+body.hide .studyDenseGrid .denseWide .zh{display:none}
 </style></head><body><header><small>我的法语课堂 · 2026 · 11月18日开学</small><h1>Mon français</h1><p><small>按主题学习 · 按日期追溯课堂笔记</small></p><p>点击单词发音，点击整句听完整表达。</p></header><main><details id="verbCompare" open><summary>四个常用动词 · 一屏变位对照（点词发音）</summary><div class="verbGrid" id="verbCompareGrid"></div></details><div id="menu"></div><nav id="controls" hidden><select id="speed" aria-label="语速"><option value="1">正常 1×</option><option value=".8">自然稍慢 0.8×</option><option value=".7">自然慢读 0.7×</option><option value=".6">慢速 0.6×</option><option value=".4">超慢速 0.4×</option><option value=".3">精听 0.3×</option><option value=".25">极慢 0.25×（设备可能限制）</option><option value=".2">极慢 0.2×（设备可能限制）</option></select><button id="hide">隐藏中文</button><button id="test">测试声音</button><button id="stop">停止</button><button id="wordBreakdown">逐词拆解上一句</button><button id="notes">隐藏语法</button><button id="focus">只看问句</button><div id="status" role="status"></div></nav><div id="root"></div><p><small>整句使用一次法语语音合成以保留自然连音；逐词拆解是独立模式，不能代表真实连读。实际发音和极慢速度受 iPhone／浏览器语音引擎影响，需要在设备上试听验证。</small></p></main><script>
 const lessons={p26:[["正式问法 · Vous",[
 ["Bonjour, comment ça va ?","你好，最近怎么样？",1],["Ça va bien, merci.","我很好，谢谢。"],["Quel est votre nom ?","您叫什么名字？",1],["Je m’appelle Maria Gomez et vous ?","我叫 Maria Gomez，您呢？",1],["Moi, je m’appelle Kuy Fing.","我叫 Kuy Fing。"],["De quel pays vous venez ?","您来自哪个国家？",1],["Je viens du Salvador et vous ?","我来自萨尔瓦多，您呢？",1],["Moi, je viens de Chine.","我来自中国。"]]],["非正式问法 · Tu",[
