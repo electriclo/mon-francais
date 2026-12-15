@@ -912,11 +912,13 @@ function wordMeaning(token,context=''){
  if(m&&m[1].length>=3){const root=m[1];const candidates=['parl','aim','chant','dans','regard','ferm','arriv','travaill','march','jou','rest','entr','pri','téléphon','demand','écout','cherch','pens','étudi','fum','lav','pleur'];if(candidates.includes(root)){const base={'parl':'说话','aim':'喜欢','chant':'唱歌','dans':'跳舞','regard':'看','ferm':'关闭','arriv':'到达','travaill':'工作','march':'走路','jou':'玩／运动','rest':'停留','entr':'进入','pri':'祈祷','téléphon':'打电话','demand':'询问','écout':'听','cherch':'寻找','pens':'想','étudi':'学习','fum':'吸烟','lav':'清洗','pleur':'哭'}[root];return base+'（-ER 动词现在时）'}}
  return '';
 }
+const remoteGlossCache=new Map();
+async function lookupFrenchGloss(token){const key=token.toLowerCase().replace(/’/g,"'");if(remoteGlossCache.has(key))return remoteGlossCache.get(key);const url='https://api.mymemory.translated.net/get?'+new URLSearchParams({q:key,langpair:'fr|zh-CN'});const res=await fetch(url);if(!res.ok)throw Error('lookup');const j=await res.json();const value=j.responseData?.translatedText;if(Number(j.responseStatus)!==200||!value||!/[\u3400-\u9fff]/.test(value))throw Error('no gloss');remoteGlossCache.set(key,value);return value;}
 function showInlineMeaning(def,token,context=''){
  const meaning=wordMeaning(token,context);
  def.replaceChildren();
  const line=document.createElement('div');line.textContent=token.replace(/[,.?!]/g,'')+posLabel(token)+' · '+(meaning||'本课尚未收录该词的准确释义');def.append(line);
- if(!meaning){const b=document.createElement('small');b.textContent='可在课后补充本句词义；不必跳转外部词典。';def.append(b)}
+ if(!meaning){line.textContent=token+' · 正在查询中文释义…';lookupFrenchGloss(token).then(value=>{if(line.parentNode===def)line.textContent=token+' · '+value+'（在线机器翻译，供参考）'}).catch(()=>{if(line.parentNode!==def)return;line.textContent=token+' · 在线释义暂不可用';const link=document.createElement('a');link.href='https://www.wordreference.com/frzh/'+encodeURIComponent(token);link.target='_blank';link.rel='noopener';link.textContent='打开法汉词典';def.append(link)})}
  def.hidden=false;
 }
 const knowledgeCards={
