@@ -1265,8 +1265,8 @@ function bindWordGesture(button,sentence,word,meaningBox){
  button.style.webkitTouchCallout='none';
  button.style.userSelect='none';button.style.webkitUserSelect='none';
  button.style.touchAction='pan-y';
- button.title='轻点读整句；长按读 '+word;
- button.setAttribute('aria-label',word+'：轻点整句，长按单词');
+ button.title='轻点读整句并显示词义；长按读 '+word;
+ button.setAttribute('aria-label',word+'：轻点整句并显示词义，长按单词');
  const stopTimer=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
  button.addEventListener('pointerdown',e=>{
    if(e.button!==undefined&&e.button!==0)return;
@@ -1282,7 +1282,7 @@ function bindWordGesture(button,sentence,word,meaningBox){
  button.addEventListener('pointercancel',stopTimer);
  button.addEventListener('pointerleave',stopTimer);
  button.addEventListener('contextmenu',e=>{e.preventDefault();stopTimer();if(!held){held=true;say(word)}});
- button.addEventListener('click',e=>{e.preventDefault();if(held){held=false;return}say(sentence)});
+ button.addEventListener('click',e=>{e.preventDefault();if(held){held=false;return}say(sentence);if(meaningBox){meaningBox.hidden=false;showInlineMeaning(meaningBox,word,sentence)}});
 }
 // Keep separate questions and examples separately tappable.
 // Only split a slash-list when each part is a complete sentence/question.
@@ -1295,6 +1295,7 @@ function splitSpokenSentences(value){
  return sentences.length>1?sentences:[text];
 }
 function sentenceWithPressWords(target,sentence,meaningBox){
+ if(!meaningBox){meaningBox=document.createElement('div');meaningBox.className='definition';meaningBox.hidden=true;meaningBox.setAttribute('aria-live','polite');target.append(meaningBox)}
  const parts=splitSpokenSentences(sentence);
  for(const [i,part] of parts.entries()){
   const row=parts.length>1?document.createElement('div'):target;
@@ -1316,6 +1317,7 @@ function sentenceWithPressWords(target,sentence,meaningBox){
    if(tail)row.append(document.createTextNode(tail));
   }
  }
+ if(meaningBox.parentNode===target)target.append(meaningBox);
 }
 function dec03Tokens(parent,fr){
  const row=document.createElement('div');row.className='dec03Words';
